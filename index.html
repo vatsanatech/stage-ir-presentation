@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+  body { font-family: Georgia, serif; max-width: 900px; margin: 0 auto; padding: 2rem; color: #1a1a1a; background: #fff; }
+  h1 { font-size: 28px; font-weight: 700; margin: 0 0 6px; }
+  h2 { font-size: 20px; font-weight: 700; margin: 2.5rem 0 1rem; border-bottom: 2px solid #1a1a1a; padding-bottom: 6px; }
+  h3 { font-size: 16px; font-weight: 700; margin: 1.5rem 0 0.5rem; }
+  p, li { font-size: 15px; line-height: 1.7; }
+  ul { padding-left: 1.4rem; }
+  .divider { border: none; border-top: 1px solid #ddd; margin: 2.5rem 0; }
+  .section-divider { border: none; border-top: 4px solid #1a1a1a; margin: 3rem 0; }
+  .hook { font-size: 22px; font-weight: 700; background: #f5f5f0; padding: 1.2rem 1.5rem; border-left: 4px solid #1a1a1a; margin: 1rem 0; line-height: 1.4; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; margin: 1rem 0; }
+  th { background: #1a1a1a; color: #fff; padding: 10px 12px; text-align: left; font-weight: 600; }
+  td { padding: 10px 12px; border-bottom: 1px solid #e0e0e0; vertical-align: top; }
+  tr:nth-child(even) td { background: #f9f9f9; }
+  .red-row td { background: #fff5f5 !important; color: #c0392b; font-weight: 500; }
+  .impact-high { color: #1a7a4a; font-weight: 600; }
+  .impact-med { color: #2e6da4; font-weight: 600; }
+  .impact-red { color: #c0392b; font-weight: 600; }
+  .stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 1rem 0; }
+  .stat-box { background: #f5f5f0; border-radius: 8px; padding: 14px; }
+  .stat-label { font-size: 12px; color: #666; margin: 0 0 4px; font-family: sans-serif; }
+  .stat-val { font-size: 24px; font-weight: 700; margin: 0; font-family: sans-serif; }
+  .stat-val.red { color: #c0392b; }
+  .chart-wrap { position: relative; width: 100%; height: 320px; margin: 1.5rem 0; }
+  .lever { background: #f9f9f9; border-left: 4px solid #1a1a1a; padding: 14px 16px; margin: 12px 0; border-radius: 0 8px 8px 0; }
+  .lever h3 { margin: 0 0 6px; font-size: 15px; font-family: sans-serif; }
+  .lever p { margin: 0; font-size: 14px; color: #444; font-family: sans-serif; }
+  .lever .target { font-weight: 700; color: #1a7a4a; font-size: 14px; margin-top: 6px; font-family: sans-serif; }
+  .staircase { background: #f5f5f0; padding: 1.5rem; border-radius: 8px; margin: 1rem 0; font-family: monospace; font-size: 14px; line-height: 2; }
+  .closing { font-size: 20px; font-weight: 700; background: #1a1a1a; color: #fff; padding: 1.5rem; border-radius: 8px; margin: 1rem 0; line-height: 1.5; }
+  .legend { display: flex; gap: 20px; flex-wrap: wrap; font-size: 12px; color: #555; margin-top: 8px; font-family: sans-serif; }
+  .legend span { display: flex; align-items: center; gap: 6px; }
+  .dot { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+  .report-section { background: #f9f9f9; border-radius: 8px; padding: 1.2rem 1.5rem; margin: 1.2rem 0; border-left: 4px solid #1a1a1a; }
+  .report-section h3 { margin: 0 0 1rem; font-size: 16px; font-family: sans-serif; }
+  .report-row { display: grid; grid-template-columns: 140px 1fr; gap: 8px; margin-bottom: 8px; font-size: 14px; font-family: sans-serif; }
+  .report-label { font-weight: 700; color: #555; padding-top: 2px; }
+  .status-done { display: inline-block; background: #e6f4ec; color: #1a7a4a; font-size: 12px; font-weight: 600; padding: 2px 10px; border-radius: 20px; font-family: sans-serif; }
+  .status-wip { display: inline-block; background: #fff8e6; color: #b07d00; font-size: 12px; font-weight: 600; padding: 2px 10px; border-radius: 20px; font-family: sans-serif; }
+  .status-pending { display: inline-block; background: #fdecea; color: #c0392b; font-size: 12px; font-weight: 600; padding: 2px 10px; border-radius: 20px; font-family: sans-serif; }
+  .section-title { font-size: 26px; font-weight: 700; text-align: center; padding: 1rem 0 0.5rem; font-family: sans-serif; letter-spacing: -0.5px; }
+  .section-subtitle { font-size: 13px; color: #888; text-align: center; font-family: sans-serif; margin-bottom: 1.5rem; }
+</style>
+</head>
+<body>
+
+<!-- ============ PART 1: PRESENTATION ============ -->
+
+<div class="section-title">Stage IR — Leadership Presentation</div>
+<div class="section-subtitle">Install Rate: Where We Are, How We Got Here, Where We're Going</div>
+
+<!-- CSL TABLE -->
+<h2>What a High-Converting STAGE CSL Looks Like</h2>
+<p style="color:#555;font-size:13px;margin:-8px 0 12px;font-family:sans-serif;">Applied to a film-specific CSL (highest volume use case)</p>
+<table>
+  <thead><tr><th>CSL Element</th><th>What to do</th><th>IR Impact</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Icon</strong></td><td>STAGE wordmark + regional identity signal. No face, no clutter. Brand recall > content teaser.</td><td class="impact-med">Medium — sets trust</td></tr>
+    <tr><td><strong>Short description</strong></td><td>"[Film name] — [1-line emotional hook]" Lead with the film, not the platform. 80 chars max.</td><td class="impact-high">Very high — most read</td></tr>
+    <tr><td><strong>Screenshot 1</strong><br><small>(highest impact)</small></td><td>Film's most dramatic still/poster. Face + emotion. Match the ad creative exactly — zero context switch.</td><td class="impact-high">Highest single lever.<br>40–60% of installs decide here</td></tr>
+    <tr><td><strong>Screenshots 2–4</strong><br><small>(story arc)</small></td><td>Scene variety — action, emotion, climax tease. Text overlay: "Only on STAGE" or key dialogue.</td><td class="impact-high">High — builds desire for undecided visitors</td></tr>
+    <tr><td><strong>Screenshots 5–8</strong><br><small>(platform trust)</small></td><td>Platform value: more content, offline, HD quality. Show the app UI briefly — normalises install.</td><td class="impact-med">Medium — reduces install anxiety</td></tr>
+    <tr class="red-row"><td><strong>Promo video</strong><br><small>(currently missing)</small></td><td>30-second silent-first montage. Best 6 seconds upfront. Mix: film clips + web series + micro drama moments. End card: "Install free. Watch now."</td><td class="impact-red">Massive — untapped.<br>Quick win to own</td></tr>
+    <tr><td><strong>Long description</strong><br><small>(SEO + skimmers)</small></td><td>First 3 lines = punchy platform value. Then keywords. Mention content titles, genres, languages.</td><td class="impact-med">Low-medium direct IR but boosts organic rank</td></tr>
+  </tbody>
+</table>
+
+<hr class="divider">
+
+<h2>Fact</h2>
+<div class="hook">"Our app is seen by 5 lakh+ users every day. Only 1 in 10 installs it."</div>
+
+<hr class="divider">
+
+<h2>What is IR and Why It Matters</h2>
+<ul>
+  <li>IR = percentage of store visitors who install the app</li>
+  <li>6 lakh visitors come to our store page daily → only ~55,000 install → rest leave</li>
+  <li>India peer median: <strong>25%</strong> &nbsp;|&nbsp; We are at: <strong>8–9%</strong></li>
+  <li>This gap = lost installs = lost revenue, every single day</li>
+</ul>
+
+<hr class="divider">
+
+<h2>180 Days: The Decline</h2>
+<div class="stat-grid">
+  <div class="stat-box"><p class="stat-label">Peak IR (Sep 29)</p><p class="stat-val">14.3%</p></div>
+  <div class="stat-box"><p class="stat-label">Lowest point (Jan 18)</p><p class="stat-val red">4.73%</p></div>
+  <div class="stat-box"><p class="stat-label">Current IR</p><p class="stat-val red">9.3%</p></div>
+  <div class="stat-box"><p class="stat-label">Peer median (India)</p><p class="stat-val">25%</p></div>
+</div>
+<div class="chart-wrap"><canvas id="c_decline"></canvas></div>
+<div class="legend">
+  <span><span class="dot" style="background:#378ADD"></span>Stage IR</span>
+  <span><span class="dot" style="background:#E24B4A;height:3px;border-radius:0"></span>Peer median</span>
+  <span><span class="dot" style="background:#1D9E75;height:3px;border-radius:0"></span>14% target floor</span>
+</div>
+<ul style="margin-top:1rem;">
+  <li>IR fell from <strong>14.3%</strong> to <strong>4.73%</strong> between Sep and Jan</li>
+  <li>Version 4.0 launch cut our IR in half</li>
+</ul>
+
+<hr class="divider">
+
+<h2>Ratings Dragged IR Down With It</h2>
+<div class="stat-grid">
+  <div class="stat-box"><p class="stat-label">Rating — Oct high</p><p class="stat-val">4.72</p></div>
+  <div class="stat-box"><p class="stat-label">Rating — Mar low</p><p class="stat-val red">3.87</p></div>
+  <div class="stat-box"><p class="stat-label">1-star share — Oct</p><p class="stat-val">5.1%</p></div>
+  <div class="stat-box"><p class="stat-label">1-star share — Mar</p><p class="stat-val red">14.2%</p></div>
+</div>
+<div class="chart-wrap"><canvas id="c_rating"></canvas></div>
+<div class="legend">
+  <span><span class="dot" style="background:#378ADD"></span>Daily rating (left axis)</span>
+  <span><span class="dot" style="background:#E24B4A;height:3px;border-radius:0"></span>IR % (right axis)</span>
+  <span><span class="dot" style="background:#1D9E75;height:3px;border-radius:0"></span>4.2 floor</span>
+</div>
+<ul style="margin-top:1rem;">
+  <li>When rating fell below 4.2, IR followed directly</li>
+  <li>Today's rating: <strong>3.87</strong> — below the 4.0 psychological floor</li>
+  <li>89% of Indian users avoid apps rated below 4.0</li>
+</ul>
+
+<hr class="divider">
+
+<h2>The Review Problem</h2>
+<ul>
+  <li>October: 600+ reviews/day → March: 100–150 reviews/day</li>
+  <li>1-star share: <strong>5% in Oct → 14% in March</strong></li>
+  <li>Satisfied users stopped reviewing. Frustrated users didn't.</li>
+  <li>This is a self-reinforcing loop pulling ratings down continuously.</li>
+</ul>
+
+<hr class="divider">
+
+<h2>Recovery Has Begun</h2>
+<ul>
+  <li>IR recovered from <strong>4.7% → 10–11%</strong> between Feb end and March</li>
+  <li>What we did: ensured every active content piece has a dedicated CSL</li>
+  <li>Proof that store listing improvements directly move the needle.</li>
+</ul>
+
+<hr class="divider">
+
+<h2>The Gap and The Opportunity</h2>
+<table>
+  <thead><tr><th></th><th>Install Rate</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Stage (today)</strong></td><td>~9%</td></tr>
+    <tr><td><strong>India peer median</strong></td><td>25%</td></tr>
+    <tr><td><strong>Top 25% of category</strong></td><td>39%</td></tr>
+  </tbody>
+</table>
+<ul>
+  <li>The gap is large. But it is closeable.</li>
+  <li>This is not an awareness problem — the traffic is already here.</li>
+</ul>
+
+<hr class="divider">
+
+<h2>Three Levers to Close the Gap</h2>
+<div class="lever">
+  <h3>Lever 1 — CSL Excellence</h3>
+  <p>Message match + promo videos + screenshot A/B testing</p>
+  <p class="target">→ Target: 14–18%</p>
+</div>
+<div class="lever">
+  <h3>Lever 2 — Rating Recovery</h3>
+  <p>Review management + crash rate control + 1-star response program</p>
+  <p class="target">→ Additional: +4–6%</p>
+</div>
+<div class="lever">
+  <h3>Lever 3 — Audience-Segmented CSLs</h3>
+  <p>Format-wise, title-wise, re-install segment targeting</p>
+  <p class="target">→ Additional: +8–12%</p>
+</div>
+<p style="font-style:italic;color:#555;font-size:14px;">These are not sequential. They run in parallel. The gains compound.</p>
+
+<h3 style="font-size:17px;margin:2rem 0 0.8rem;">CSL Strategy</h3>
+<ul>
+  <li><strong>4 slots</strong> — always in testing mode</li>
+  <li><strong>8 slots</strong> — format-wise (2 films, 2 series, etc.)</li>
+  <li><strong>30 slots</strong> — hardcore individual title CSLs; maximum traffic flows here</li>
+  <li>Any CSL delivering below <strong>14% conversion</strong> gets immediate attention — we work on it until it hits 14%</li>
+  <li>Title selection based on: <strong>ad spend volume</strong> + <strong>LTV</strong></li>
+</ul>
+
+<hr class="divider">
+
+<h2>The Staircase</h2>
+<div class="staircase">
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- - - 35–40% &nbsp;← Industry best<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Q2 end → &nbsp;18–22%<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Apr end → &nbsp;12–15%<br>
+Today → &nbsp;9%
+</div>
+
+<hr class="divider">
+
+<h2>What We Need to Win</h2>
+<ul>
+  <li>Creative & operational bandwidth: CSL production pipeline</li>
+  <li>Cross-team alignment: tech team for crash rate, performance team for CSL prioritisation</li>
+  <li>Weekly visibility: per-CSL conversion tracking, not aggregate numbers</li>
+</ul>
+
+<hr class="divider">
+
+<h2>Closing</h2>
+<div class="closing">"The traffic is already there. We just need to convert it better."</div>
+<ul>
+  <li>6 lakh people visit our store page every day</li>
+  <li>This is not an awareness problem</li>
+  <li>It is a conversion problem — and conversion problems are solvable</li>
+</ul>
+
+<!-- ============ PART 2: PROGRESS REPORT ============ -->
+
+<div class="section-divider"></div>
+
+<div class="section-title">April Execution Progress Report</div>
+<div class="section-subtitle">Period: 1st April – 9th April 2026</div>
+
+<!-- 1 -->
+<div class="report-section">
+  <h3>1. CSL Cleanup & Optimisation</h3>
+  <div class="report-row"><span class="report-label">Goal</span><span>Remove underperforming CSLs and ensure every active content piece has an optimised, dedicated store listing.</span></div>
+  <div class="report-row"><span class="report-label">Action / Progress</span><span>10 outdated CSLs removed — Naate, Andagang, Jholachhap (old listings). Jagat ki nayi CSL created. <span class="status-done">Done</span><br><br>Bhairavi aur Videshi Bahu — optimisation pending. <span class="status-wip">In Progress</span></span></div>
+  <div class="report-row"><span class="report-label">Result</span><span>Cleaner CSL inventory. Traffic is now directed to listings that are more likely to convert.</span></div>
+  <div class="report-row"><span class="report-label">Next Steps</span><span>Complete Bhairavi aur Videshi Bahu optimisation this week.</span></div>
+</div>
+
+<!-- 2 -->
+<div class="report-section">
+  <h3>2. Play Console Audit</h3>
+  <div class="report-row"><span class="report-label">Goal</span><span>Identify all CSLs currently underperforming below the 14% conversion threshold and action them.</span></div>
+  <div class="report-row"><span class="report-label">Action / Progress</span><span>Play Console review ongoing — identifying which listings are still underperforming. <span class="status-wip">In Progress</span></span></div>
+  <div class="report-row"><span class="report-label">Result</span><span>Full underperforming list not yet finalised.</span></div>
+  <div class="report-row"><span class="report-label">Next Steps</span><span>Close the audit this week. Prioritise fixes on lowest-performing CSLs first.</span></div>
+</div>
+
+<!-- 3 -->
+<div class="report-section">
+  <h3>3. CSL Automation</h3>
+  <div class="report-row"><span class="report-label">Goal</span><span>Reduce manual effort in CSL creation. Automate title and description generation; streamline poster creation.</span></div>
+  <div class="report-row"><span class="report-label">Action / Progress</span><span>Title and description automation working. <span class="status-done">Done</span><br><br>Poster generation has an issue with Paperclip API key flow. Workaround in pipeline: 1-click auto-fill form — no API key needed directly, form fills automatically. <span class="status-wip">In Progress</span></span></div>
+  <div class="report-row"><span class="report-label">Result</span><span>Manual CSL creation effort partially reduced. Poster automation still manual for now.</span></div>
+  <div class="report-row"><span class="report-label">Next Steps</span><span>Deliver auto-fill form solution this week. This will also serve as a live test of the automation pipeline.</span></div>
+</div>
+
+<!-- 4 -->
+<div class="report-section">
+  <h3>4. Review & Reputation Management</h3>
+  <div class="report-row"><span class="report-label">Goal</span><span>Arrest the rating decline (currently 3.87) and begin recovery towards the 4.2+ floor.</span></div>
+  <div class="report-row"><span class="report-label">Action / Progress</span><span>Review impact on brand identified as a critical problem. Research phase initiated with Abhishek. <span class="status-pending">Not Started</span></span></div>
+  <div class="report-row"><span class="report-label">Result</span><span>No action taken yet. Rating continues to suppress IR directly.</span></div>
+  <div class="report-row"><span class="report-label">Next Steps</span><span>Meet with Abhishek this week. Define a concrete action plan — response cadence, in-app review prompts, and 1-star recovery strategy.</span></div>
+</div>
+
+<!-- 5 -->
+<div class="report-section">
+  <h3>5. CSL–Ad Alignment</h3>
+  <div class="report-row"><span class="report-label">Goal</span><span>Ensure every new CSL maps to its corresponding ad, with week-on-week performance tracking in place.</span></div>
+  <div class="report-row"><span class="report-label">Action / Progress</span><span>Discussion initiated with Maino's team. New CSLs to be mapped to all relevant ads. <span class="status-wip">In Progress</span></span></div>
+  <div class="report-row"><span class="report-label">Result</span><span>Alignment process started. Weekly optimisation cadence not yet formally set.</span></div>
+  <div class="report-row"><span class="report-label">Next Steps</span><span>Formalise weekly review loop with Maino's team — CSL performance tracked and actioned every week.</span></div>
+</div>
+
+<!-- Summary -->
+<h2>Summary</h2>
+<table>
+  <thead><tr><th>Area</th><th>Status</th></tr></thead>
+  <tbody>
+    <tr><td>CSL Cleanup</td><td><span class="status-wip">Partial — 2 titles pending</span></td></tr>
+    <tr><td>Play Console Audit</td><td><span class="status-wip">In Progress</span></td></tr>
+    <tr><td>Automation</td><td><span class="status-wip">Partial — poster fix in pipeline</span></td></tr>
+    <tr><td>Review Management</td><td><span class="status-pending">Research phase — no action yet</span></td></tr>
+    <tr><td>CSL–Ad Alignment</td><td><span class="status-wip">Initiated — tracking cadence pending</span></td></tr>
+  </tbody>
+</table>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const declineLabels = ["Sep 29","Oct 5","Oct 10","Oct 15","Oct 20","Oct 25","Oct 31","Nov 5","Nov 10","Nov 15","Nov 20","Nov 25","Nov 30","Dec 5","Dec 10","Dec 15","Dec 20","Dec 25","Dec 31","Jan 5","Jan 10","Jan 15","Jan 18","Jan 21","Jan 25","Jan 31","Feb 5","Feb 10","Feb 15","Feb 20","Feb 25","Feb 28","Mar 5","Mar 10","Mar 15","Mar 20","Mar 25","Mar 27"];
+const declineIR = [14.27,10.86,9.31,8.76,8.16,7.95,9.09,8.88,10.05,9.37,8.96,9.21,9.02,10.94,9.72,10.85,9.93,9.27,7.71,8.48,7.76,7.44,4.83,4.95,5.18,5.86,6.11,5.46,5.84,6.56,7.59,8.38,10.75,10.29,8.95,9.52,10.42,9.34];
+
+new Chart(document.getElementById('c_decline'), {
+  type:'line',
+  data:{ labels: declineLabels, datasets:[
+    { label:'Stage IR', data: declineIR, borderColor:'#378ADD', backgroundColor:'rgba(55,138,221,0.08)', fill:true, tension:0.3, pointRadius:0, borderWidth:2 },
+    { label:'Peer median', data: declineLabels.map(()=>40), borderColor:'#E24B4A', borderWidth:1.5, pointRadius:0, fill:false },
+    { label:'14% floor', data: declineLabels.map(()=>14), borderColor:'#1D9E75', borderDash:[6,4], borderWidth:1.5, pointRadius:0, fill:false }
+  ]},
+  options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}},
+    scales:{
+      x:{ ticks:{autoSkip:true,maxTicksLimit:10,font:{size:11}}, grid:{display:false} },
+      y:{ min:0, max:45, ticks:{callback:v=>v+'%',font:{size:11}}, grid:{color:'rgba(0,0,0,0.06)'} }
+    }
+  }
+});
+
+const rLabels = ["Oct 3","Oct 7","Oct 12","Oct 19","Oct 27","Nov 5","Nov 15","Nov 19","Nov 28","Dec 1","Dec 10","Dec 16","Dec 25","Jan 7","Jan 14","Jan 18","Jan 23","Jan 25","Jan 31","Feb 7","Feb 17","Feb 23","Feb 27","Mar 5","Mar 12","Mar 19","Mar 27"];
+const ratings = [4.713,4.599,4.715,4.568,4.686,4.615,4.372,4.726,4.364,4.383,4.698,4.592,4.632,4.681,4.473,4.456,4.437,4.237,4.575,4.354,4.279,4.381,4.66,4.297,4.341,4.216,3.871];
+const irs = [11.57,11.13,9.16,7.87,8.48,8.88,9.37,9.47,9.40,9.54,9.72,11.22,9.27,8.21,7.58,4.83,4.69,5.18,5.86,5.48,6.26,6.97,8.66,10.75,9.47,9.40,9.34];
+
+new Chart(document.getElementById('c_rating'), {
+  data:{ labels: rLabels, datasets:[
+    { type:'line', label:'Rating', data: ratings, borderColor:'#378ADD', backgroundColor:'rgba(55,138,221,0.07)', fill:true, tension:0.3, pointRadius:0, borderWidth:2, yAxisID:'y1' },
+    { type:'line', label:'IR %', data: irs, borderColor:'#E24B4A', tension:0.3, pointRadius:0, borderWidth:1.5, fill:false, yAxisID:'y2' },
+    { type:'line', label:'4.2 floor', data: rLabels.map(()=>4.2), borderColor:'#1D9E75', borderDash:[6,4], borderWidth:1.5, pointRadius:0, fill:false, yAxisID:'y1' }
+  ]},
+  options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}},
+    scales:{
+      x:{ ticks:{autoSkip:true,maxTicksLimit:10,font:{size:11}}, grid:{display:false} },
+      y1:{ position:'left', min:3.5, max:5.0, ticks:{callback:v=>v.toFixed(1),font:{size:11}}, title:{display:true,text:'Rating',font:{size:11}} },
+      y2:{ position:'right', min:0, max:16, ticks:{callback:v=>v+'%',font:{size:11}}, grid:{drawOnChartArea:false}, title:{display:true,text:'IR %',font:{size:11}} }
+    }
+  }
+});
+</script>
+</body>
+</html>
